@@ -1,9 +1,13 @@
-"""ni31-b-intelligence entrypoint.
+"""Copy the pre-rendered news broadsheet into the harness output folder.
 
-Copies the pre-rendered broadsheet (entry.png, drawn in code at build
-time) to the harness output directory as /output/entry.png.
-Standard library only; the copy is deterministic.
+The entry image itself is rendered ahead of time; this program only
+places a byte-identical copy at <output>/entry.png. The operation is
+fully deterministic: the same source bytes always yield the same
+output bytes, with no randomness and no network access. Re-running it
+simply overwrites the target with the same bytes, so repeated runs are
+identical and safe to repeat.
 """
+
 import os
 import shutil
 import sys
@@ -11,12 +15,12 @@ import sys
 
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
-    src = os.path.join(here, "entry.png")
+    source = os.path.join(here, "entry.png")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    dst = os.path.join(out_dir, "entry.png")
-    shutil.copyfile(src, dst)
-    print("wrote", dst)
+    target = os.path.join(out_dir, "entry.png")
+    shutil.copyfile(source, target)
+    print("Wrote " + target)
     return 0
 
 
